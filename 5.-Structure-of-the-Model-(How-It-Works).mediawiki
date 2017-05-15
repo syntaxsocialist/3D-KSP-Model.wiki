@@ -2,7 +2,252 @@ The celestial bodies and their orbits are created in the spreadsheet. Here’s a
 
 notes on the math: radians, polar form
 
-<table>
+{| class="wikitable mw-collapsible"
+!Row #
+!Row Title
+!Explanation
+!Input
+!Additional Notes
+|-
+|1
+|<Body Name>
+| -
+| -
+| -
+|-
+|2
+|'''ORBITAL/PHYSICAL PARAMETERS'''
+| '''-'''
+| '''-'''
+| '''-'''
+|-
+|3
+|SMA (Mm)
+|Semi Major Axis
+|direct
+|
+|-
+|4
+|SmA (Mm)
+|Semi minor Axis
+|<math>= <\text{row3}> \times \sqrt{1 - <\text{row8}>^2}</math> 
+|
+|-
+|5
+|Pe Radius (Mm)
+|Distance from centre of Sun to Pe
+|direct
+|
+|-
+|6
+|Ap Radius (Mm)
+|Distance from centre of Sun to Ap
+|direct
+|
+|-
+|7
+|Foci Distance (Mm)
+|Distance between foci of ellipse representing orbit
+|<math>=<\text{row6}>-<\text{row5}></math>
+|
+|-
+|8
+|Eccentricity
+|Eccentricity of orbit (between 0 and 1)
+|direct
+|
+|-
+|9
+|Inclination
+|Inclination of orbit, converted from degrees to radians
+|<math>=<\text{degree value}>\times\ \pi/180</math>
+|Degree value input directly, then converted
+|-
+|10
+|Longitude of AN
+|Angle btwn reference direction (λ) and ascending node of orbit
+|<math>=<\text{degree value}>\times\ \pi/180</math>
+|Measured on reference plane. Degree value input directly, then converted
+|-
+|11
+|Argument of Pe
+|Angle between AN and Pe
+|<math>=<\text{degree value}>\times\ \pi/180</math>
+|Measured on body's orbital plane. Degree value input directly, then converted
+|-
+|12
+|Period (s)
+|Orbital period in seconds
+|direct
+|
+|-
+|13
+|Mean Motion (rad/s)
+|Radians per second that the body moves on its orbit
+|<math>2\pi\ /<\text{Period}></math>
+|
+|-
+|14
+|M.Anom at UT=0
+|Mean anomaly of body at game start
+|direct
+|
+|-
+|15
+|Equatorial Radius (Mm)
+|Radius of body
+|direct
+|
+|-
+|16
+|Atmo Alt. (Mm)
+|Height of atmosphere, where applicable
+|direct
+|
+|-
+|17
+|SOI Radius (Mm)
+|Radius of body's sphere of influence
+|direct
+|
+|-
+|18
+|'''CONICS'''
+|'''-'''
+|'''-'''
+|'''-'''
+|-
+|19
+|Normal Vector (Parent Bodies)
+|For bodies with moons: vector parallel with z-axis, originating at parent body
+|<math>=\text{Ray}[<\text{row36}>, (\text{x}(<\text{row36}>), \text{y}(<\text{row36}>), \text{z}(<\text{row36}>) + 1)]</math>
+* where [https://wiki.geogebra.org/en/Predefined_Functions_and_Operators '''x(<Point>)'''] returns the x-component of a point, [https://wiki.geogebra.org/en/Predefined_Functions_and_Operators '''y(<Point>)'''] returns the y-component, and [https://wiki.geogebra.org/en/Predefined_Functions_and_Operators '''z(<Point>)'''] returns the z component
+* and '''[https://wiki.geogebra.org/en/Ray_Command <nowiki>Ray[ <Start Point>, <Point> ]</nowiki>]''' creates a ray starting at a point through a point.
+|
+|-
+|20
+|Orbit Axis
+|Line perpendicular to body's orbital plane
+|<math>=\text{Line}[<\text{parent centre}>, \text{Vector}[(1;\ <\text{row10}> -\ \pi\ /\ 2;\ \pi\ /\ 2\ - <\text{row9}>)]]</math>
+* where '''Vector[ <Start Point> ]''' returns the position vector of the given point
+* and '''Line[ <Point>, <Direction Vector> ]''' creates a line through the given point with direction vector.
+|
+|-
+|21
+|2nd Focus
+|2nd focus of body's orbit
+|<math>=\text{Rotate[Rotate}[(<\text{row7}>; 0; 0), <\text{row10}>, \text{zAxis}], <\text{row11}> +\ \pi, <\text{row20}>]</math> 
+* where '''[https://wiki.geogebra.org/en/Rotate_Command <nowiki>Rotate[ <Point>, <Angle>, <Axis of Rotation>]</nowiki>]''' rotates the point by the angle around the axis of rotation.
+|
+|-
+|22
+|Reference Point (radius = SMA)
+|Point on body's orbit where distance from centre of Sun is equal to SMA
+|
+|
+|-
+|23
+|Conic
+|The ellipse representing the body's orbit
+|
+|
+|-
+|24
+|Reference Plane (Parent Bodies)
+|For bodies with moons: plane parallel to reference plane, passing through centre of parent body
+|
+|
+|-
+|25
+|'''POINTS & NODES'''
+|'''-'''
+|'''-'''
+|'''-'''
+|-
+|26
+|Pe
+|Periapsis
+|
+|
+|-
+|27
+|Ap
+|Apoapsis
+|
+|
+|-
+|28
+|AN
+|Ascending Node
+|
+|
+|-
+|29
+|T.Anom of AN (for E.Anom)
+|True anomaly of Ascending Node (measured with respect to Pe)
+|
+|Used to calculate eccentric anomaly of AN
+|-
+|30
+|E.Anom of AN (for M.Anom)
+|Eccentric anomaly of Ascending Node (measured with respect to Pe)
+|
+|Used to calculate mean anomaly of AN
+|-
+|31
+|M.Anom of AN (for time to AN)
+|Mean anomaly of Ascending Node (measured with respect to Pe)
+|
+|Used to calculate time to AN
+|-
+|32
+|DN
+|Descending Node
+|
+|
+|-
+|33
+|'''CELESTIAL BODIES & LOCATIONS'''
+|'''-'''
+|'''-'''
+|'''-'''
+|-
+|34
+|M.Anom at UT
+|Mean anomaly at given time
+|
+|Used to calculate eccentric anomaly of body at given time
+|-
+|35
+|E.Anom at UT
+|Eccentric anomaly at given time
+|
+|Used to calculate body position at given time
+|-
+|36
+|Position at UT
+|Body position at given time
+|
+|
+|-
+|37
+|Body Sphere
+|Sphere with body's equatorial radius
+|
+|
+|-
+|38
+|Atmo Sphere
+|Sphere with body's equatorial radius plus atmosphere height
+|
+|
+|-
+|39
+|SOI Bubble
+|Sphere with radius of body's sphere of influence
+|
+|
+|}
 
 The user interface objects are independently defined, and their definitions/details can be viewed from the Algebra pane.
 There are a few lines of JavaScript integrated into specific objects in the model. Here are the broad strokes: 
