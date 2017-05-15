@@ -1,5 +1,7 @@
 The celestial bodies and their orbits are created in the spreadsheet. Here’s a rundown of how everything works:
 
+<notes on the math>
+
 <table>
 
 The user interface objects are independently defined, and their definitions/details can be viewed from the Algebra pane.
