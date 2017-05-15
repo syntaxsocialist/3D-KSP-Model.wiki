@@ -1,6 +1,6 @@
 The celestial bodies and their orbits are created in the spreadsheet. Here’s a rundown of how everything works:
 
-notes on the math: polar form
+notes on the math: radians, polar form
 
 <table>
 
