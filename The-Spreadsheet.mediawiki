@@ -1,4 +1,4 @@
-{| class="wikitable mw-collapsible"
+{|
 !Row #
 !Row Title
 !Explanation
