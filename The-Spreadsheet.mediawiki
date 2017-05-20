@@ -1,3 +1,5 @@
+The table below is a modified clone of the spreadsheet found in the model. It offers additional information and links for users looking to better understand the inner workings of the model.
+
 {|
 !Row #
 !Row Title
