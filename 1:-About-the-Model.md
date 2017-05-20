@@ -1,4 +1,4 @@
-This model provides accurate visualization and measurement of KSP’s celestial bodies with respect to one another using [GeoGebra](https://www.geogebra.org/), a free and open-source graphing software. Sure, the model is pretty to look at, but its real strength is that _you_, the user, can use it to model and measure just about anything in-game.
+The model provides accurate visualization and measurement of KSP’s celestial bodies with respect to one another using [GeoGebra](https://www.geogebra.org/), a free and open-source graphing software. Sure, the model is pretty to look at, but its real strength is that _you_, the user, can use it to model and measure just about anything in-game.
 
 All stock planets and moons are represented accurately on their orbits. This includes:
 * semimajor axis
