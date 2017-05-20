@@ -5,4 +5,4 @@ The celestial bodies and their orbits are created in the spreadsheet. See this p
 The user interface objects exist within the Graphics pane, and are independently defined (ie, not defined in the spreadsheet). Like all other objects, their definitions/details can be viewed in the Algebra pane as well.
 
 ==='''JavaScript'''===
-There are a few lines of JavaScript integrated into specific objects in the model. Here are the broad strokes: 
+There are a few lines of JavaScript integrated into specific objects in the model. The scripts can be viewed/edited in the "Object Properties" window. Here are the broad strokes:
