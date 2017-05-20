@@ -11,40 +11,10 @@ The user interface objects exist within the Graphics pane, and are independently
 !Notes
 |-
 |Boolean
-|chConics
+|chConics, chNameTags, chNodeTags, chRef, chSOI, chStats
 |Visible
 |N/A
-|Checkbox labelled "Orbit Paths"
-|-
-|Boolean
-|chNameTags
-|Visible
-|N/A
-|Checkbox laballed "Body Names"; [https://github.com/syntaxsocialist/3D-KSP-Model/wiki/4_2:-JavaScript see JavaScript table for further details].
-|-
-|Boolean
-|chNodeTags
-|Visible
-|N/A
-|Checkbox laballed "Point & Node Labels"; [https://github.com/syntaxsocialist/3D-KSP-Model/wiki/4_2:-JavaScript see JavaScript table for further details].
-|-
-|Boolean
-|chRef
-|Visible
-|N/A
-|Checkbox labelled "Ref. Direction (λ)"
-|-
-|Boolean
-|chSOI
-|Visible
-|N/A
-|Checkbox labelled "SOIs"
-|-
-|Boolean
-|chStats
-|Visible
-|N/A
-|Checkbox labelled "Stats"
+|Checkboxes in the UI labelled "Orbit Paths", "Body Names", "Point & Node Labels", "Ref. Direction (λ)", "SOIs", and "Stats", respectively. [https://github.com/syntaxsocialist/3D-KSP-Model/wiki/4_2:-JavaScript See JavaScript table for further details on chNameTags and chNodeTags].
 |-
 |Boolean
 |viewUpdate
@@ -53,28 +23,16 @@ The user interface objects exist within the Graphics pane, and are independently
 |False by default. Value is used to trigger certain scripting actions. [https://github.com/syntaxsocialist/3D-KSP-Model/wiki/4_2:-JavaScript See JavaScript table for further details].
 |-
 |Button
-|btnPause
+|btnPause, btnPlay
 |N/A
 |N/A
-|Pause button used to stop model animation. [https://github.com/syntaxsocialist/3D-KSP-Model/wiki/4_2:-JavaScript See JavaScript table for further details].
+|Pause/Play buttons used to stop/start model animation. [https://github.com/syntaxsocialist/3D-KSP-Model/wiki/4_2:-JavaScript See JavaScript table for further details].
 |-
 |Button
-|btnPlay
-|N/A
-|N/A
-|Play button used to start model animation. [https://github.com/syntaxsocialist/3D-KSP-Model/wiki/4_2:-JavaScript See JavaScript table for further details].
-|-
-|Button
-|btnZoomIn
+|btnZoomIn, btnZoomOut
 |Visible
 |N/A
-|Zoom In button
-|-
-|Button
-|btnZoomOut
-|Visible
-|N/A
-|Zoom Out button
+|Zoom In and Zoom Out buttons
 |-
 |Input Box
 |tInput
