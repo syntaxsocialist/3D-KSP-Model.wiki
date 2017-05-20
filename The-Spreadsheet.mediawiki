@@ -13,9 +13,9 @@
 |-
 |2
 |'''ORBITAL/PHYSICAL PARAMETERS'''
-|'''-'''
-|'''-'''
-|'''-'''
+|-
+|-
+|-
 |-
 |3
 |SMA (Mm)
@@ -95,4 +95,78 @@
 |direct
 |
 |-
+|16
+|Atmo Alt. (Mm)
+|Height of atmosphere, where applicable
+|direct
+|
+|-
+|17
+|SOI Radius (Mm)
+|Radius of body's sphere of influence
+|direct
+|
+|-
+|18
+|'''CONICS'''
+|-
+|-
+|-
+|-
+|19
+|Normal Vector (Parent Bodies)
+|For bodies with moons: vector parallel with z-axis, originating at parent body
+|<nowiki>=Ray[<row36>, (x(<row36>), y(<row36>), z(<row36>) + 1)]</nowiki>
+* where [https://wiki.geogebra.org/en/Predefined_Functions_and_Operators '''x()''', '''y()''', and '''z()'''] return the x-, y-, and z-component of a point, respectively
+* and [https://en.wikipedia.org/wiki/Mean_motion '''Ray[ <nowiki><Start Point>, <Point></nowiki> ]'''] creates a ray starting at <nowiki><Start Point>, travelling through <Point>.</nowiki>
+|
+|-
+|20
+|Orbit Axis
+|Line perpendicular to body's orbital plane
+|<nowiki>=Line[<parentCentre>, Vector[(1; <row10> - π/2; π/2 - <row9>)]]</nowiki>
+* where [https://wiki.geogebra.org/en/Vector_Command '''Vector[ <nowiki><Start Point></nowiki> ]'''] returns the position vector of the given point
+* and [https://wiki.geogebra.org/en/Line_Command '''Line[ <nowiki><Point>, <Direction Vector></nowiki> ]'''] creates a line through the given point with direction vector.
+|For planets, <nowiki><parentCentre></nowiki> is ''''origin''''. For moons, <nowiki><parentCentre> is <row 36> of parent column.</nowiki>
+|-
+|21
+|2nd Focus
+|2nd focus of body's orbit
+|<nowiki>=Rotate[Rotate[(<row7>; 0; 0), <row10>, <normalDir>], <row11> + π, <row20>]</nowiki>
+* where [https://wiki.geogebra.org/en/Rotate_Command '''Rotate[ <nowiki><Point>, <Angle>, <Axis of Rotation><nowiki> ]'''] rotates the point by the angle around the axis of rotation.
+|For planets, <nowiki><normalDir></nowiki> is ''''xAxis''''. For moons, <nowiki><normalDir> is <row19> of parent column.</nowiki>
+|-
+|22
+|Reference Point (radius = SMA)
+|Point on body's orbit where distance from centre of Sun is equal to SMA
+|<nowiki>=Rotate[Rotate[(<row3>; 0; 0), <row10>, <normalDir>], <row11> - acos(-<row8>), <row20>]</nowiki>
+* where [https://wiki.geogebra.org/en/Predefined_Functions_and_Operators '''acos()'''] returns the arccosine (cos<sup>-1</sup>)
+* and [https://wiki.geogebra.org/en/Rotate_Command '''Rotate[ <nowiki><Point>, <Angle>, <Axis of Rotation></nowiki> ]'''] rotates the point by the angle around the axis of rotation.
+|For planets, <nowiki><normalDir></nowiki> is ''''xAxis''''. For moons, <nowiki><normalDir> is <row19> of parent column. There are two points on any elliptical orbit where radius=SMA.</nowiki> [https://en.wikipedia.org/wiki/True_anomaly More about this calculation here.] Note that _r_ = _a_ = _a_ [(1 - _e<sup>2</sup>_) / (1 + _e_ cos _v_)] = cos<sup>-1</sup>(-_e_)
+|-
+|23
+|Conic
+|The ellipse representing the body's orbit
+|<nowiki>=Ellipse[<parentCentre>, <row21>, <row22>]</nowiki>
+* where ['''Ellipse[ <nowiki><Focus1>, <Focus2>, <Point></nowiki> ]'''] creates an ellipse with the two foci, and passing through the point.
+OR
+<nowiki>=Circle[<parentCentre>, M22, M20]</nowiki>
+* where [https://wiki.geogebra.org/en/Circle_Command '''Circle[ <nowiki><Point>, <Point>, <Direction></nowiki> ]'''] creates a circle with centre at first <nowiki><Point>, through second <Point>, and axis parallel to <Direction>.</nowiki>
+|For planets, <nowiki><parentCentre></nowiki> is ''''origin''''. For moons, <nowiki><parentCentre> is <row 36> of parent column.</nowiki>
+|-
+|24
+|Reference Plane (Parent Bodies)
+|For bodies with moons: plane parallel to reference plane, passing through centre of parent body
+|<nowiki>=Plane[<row36>, xOyPlane]</nowiki>
+* where '''xOyPlane''' is the plane where z=0
+* and [https://wiki.geogebra.org/en/Plane_Command '''Plane[ <nowiki><Point>, <Plane></nowiki> ]'''] creates a plane through the given point, parallel to the given plane.
+|Orbital inclination of children is relative to this plane (parent's equatorial plane), not to the parent's orbital plane; objects in KSP do not have axial tilt. [http://forum.kerbalspaceprogram.com/index.php?/topic/94994-planar-inclination-confusion/&do=findComment&comment=1623680 See this forum post.]
+|-
+|25
+|'''POINTS & NODES'''
+|-
+|-
+|-
+|-
+
 |}
