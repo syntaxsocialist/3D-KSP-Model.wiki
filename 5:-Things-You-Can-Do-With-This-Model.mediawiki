@@ -19,6 +19,10 @@ In GeoGebra, there are often many ways to achieve a particular goal. Here are so
 ** In the Spreadsheet panel, select an empty cell
 ** Input “=Length[<Title_Of_Object_1>,<Title_Of_Object_2>]” without the quotation marks.
 ===='''Find Max/Min Separations of Planets'''====
-*
+* Click into the 3D Graphics pane
+* Select the Plane tool
+* Select the Ap or Pe of the first planet, and then select the z-axis
+* In the input bar, type "=Intersect[<Plane just created>, <conic for second planet>]". Two points should be created
+* Measure the distance you're interested in (Max/Min) using the instructions above
 ===='''Add a new planet/body'''====
 * This process is a bit more involved, but very much possible. [https://github.com/syntaxsocialist/3D-KSP-Model/wiki/5_1:-Adding-New-Bodies Check out the dedicated instruction page here].
