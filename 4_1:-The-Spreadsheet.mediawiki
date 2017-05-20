@@ -1,6 +1,6 @@
 The table below is a modified clone of the spreadsheet found in the model. It offers additional information and links for users looking to better understand the inner workings of the model.
 
-''notes on the math: radians, polar form''
+A note on polar form: Points in the model are often represented using [https://en.wikipedia.org/wiki/Spherical_coordinate_system spherical coordinates]: (''r''; θ; φ), where ''r'' is the length of the line (radius) connecting the point to the origin, θ is the azimuth angle from the x-axis or λ, and φ is the polar angle. GeoGebra uses the spherical coordinate system more commonly used in mathematics (as opposed to physics where the polar angle is given before the azimuth angle). However, it is important to note that GeoGebra measures the polar angle ''up'' or ''down'' from the x-y plane (z=0) ''toward'' the z-axis, rather than the other way around.
 
 {|
 !Row #
