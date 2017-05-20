@@ -2,367 +2,158 @@
 The celestial bodies and their orbits are defined and created in the spreadsheet. See this page for information on [https://github.com/syntaxsocialist/3D-KSP-Model/wiki/3:-Using-GeoGebra how the GeoGebra spreadsheet pane works]. See this page for information on [https://github.com/syntaxsocialist/3D-KSP-Model/wiki/4_1:-The-Spreadsheet the spreadsheet in this model specifically].
 
 ==='''The User Interface (and associated objects)'''===
-The user interface objects exist within the Graphics pane, and are independently defined (ie, not defined in the spreadsheet). The table below outlines what these objects are and how they work together.
+The user interface objects exist within the Graphics pane, and are independently defined (ie, not defined in the spreadsheet). The table below outlines what these objects are and how they work together. To understand the GeoGebra commands used to define some of these objects, refer to the [https://wiki.geogebra.org/en/Category:Commands "Commands" category of the GeoGebra wiki].
 {|
 !Object Type
 !Object Title
 !Visible/Hidden
-!Definition
 !Notes
 |-
 |Boolean
 |chConics, chNameTags, chNodeTags, chRef, chSOI, chStats
 |Visible
-|N/A
-|Checkboxes in the UI labelled "Orbit Paths", "Body Names", "Point & Node Labels", "Ref. Direction (λ)", "SOIs", and "Stats", respectively. [https://github.com/syntaxsocialist/3D-KSP-Model/wiki/4_2:-JavaScript See JavaScript table for further details] on how chNameTags and chNodeTags control visibility of their dependents. All others control visibility of their dependents through the "Condition to Show Object" field in the "Advanced" tab of the Object Properties window
+|Checkboxes in the UI labelled "Orbit Paths", "Body Names", "Point & Node Labels", "Ref. Direction (λ)", "SOIs", and "Stats", respectively. [https://github.com/syntaxsocialist/3D-KSP-Model/wiki/4_2:-JavaScript See JavaScript table for further details] on how chNameTags and chNodeTags control visibility of their dependents. All others control visibility of their dependents through the "Condition to Show Object" field in the "Advanced" tab of the Object Properties window.
 |-
 |Boolean
 |viewUpdate
 |Hidden
-|N/A
 |False by default. Value is used to trigger certain scripting actions. [https://github.com/syntaxsocialist/3D-KSP-Model/wiki/4_2:-JavaScript See JavaScript table for further details].
 |-
 |Button
 |btnPause, btnPlay
-|N/A
 |N/A
 |Pause/Play buttons used to stop/start model animation. [https://github.com/syntaxsocialist/3D-KSP-Model/wiki/4_2:-JavaScript See JavaScript table for further details].
 |-
 |Button
 |btnZoomIn, btnZoomOut
 |Visible
-|N/A
-|Zoom In and Zoom Out buttons
+|Zoom In and Zoom Out buttons. [https://github.com/syntaxsocialist/3D-KSP-Model/wiki/4_2:-JavaScript See JavaScript table for further details]
 |-
 |Input Box
 |tInput
 |Visible
-|InputBox[t]
-|Box with label "Set Time Interval"; used to display/change temporal resolution of model animation (smaller values generally yield smoother animation while being more computationally demanding).
+|Box with label "Set Time Interval"; used to display/change Number "t", which is the increment value of "UT" and the model's overall temporal animation resolution (smaller values generally yield smoother animation while being more computationally demanding).
 |-
 |Input Box
 |utInput
 |Visible
-|InputBox[UT]
 |Box with label "Set UT (sec.) at"; used to display/change value of in-game time used in model animation/calculation.
 |-
 |List
 |bodyLocations
 |Hidden
-|{B36:R36}
 |List of points representing location of each body.
 |-
 |List
 |ddANDN, ddPeAp
 |Visible
-|{"None", "Inner Planets", "Outer Planets", "Satellites", "All Planets", "All Bodies"}
-|Drop-downs allowing user to select which AN/DN & Pe/Ap points (if any) should be visible.
+|Drop-downs allowing user to select which AN/DN & Pe/Ap points (if any) should be visible. These drop-downs control visibility of their dependents through the "Condition to Show Object" field in the "Advanced" tab of the Object Properties window.
 |-
-|
-|
-|
-|
-|
+|List
+|goToObject
+|Visible
+|Drop-down containing the name of each celestial body. [https://github.com/syntaxsocialist/3D-KSP-Model/wiki/4_2:-JavaScript See JavaScript table for further details]
 |-
-|
-|
-|
-|
-|
+|List
+|nodePts
+|Hidden
+|List of Pe, Ap, AN, and DN points for each body. Only visible points are included (no reference for circular Pe/Ap, zero argument of Pe, or uninclined AN/DN).
 |-
-|
-|
-|
-|
-|
+|List
+|paBody1, paBody2
+|Visible
+|Drop-downs containing the name of each celestial body, except the Sun. Used for phase angle calculation.
 |-
-|
-|
-|
-|
-|
+|List
+|soiRadii
+|Hidden
+|Drop-down containing the SOI radius of each celestial body for zoom purposes (Sun's SOI is given as Eeloo SMA).
 |-
-|
-|
-|
-|
-|
+|List
+|zoomLevels
+|Hidden
+|List containing trial-and-error determined factors for use in "zoomExp" calculation (these numbers help achieve an optimum starting zoom level for each body).
 |-
-|
-|
-|
-|
-|
+|Number
+|UT
+|Visible
+|Number, shown in UI as slider, representing in-game time. [https://github.com/syntaxsocialist/3D-KSP-Model/wiki/4_2:-JavaScript See JavaScript table for further details]
 |-
-|
-|
-|
-|
-|
+|Number
+|activeObject
+|Hidden
+|Number representing the index of the goToObject drop-down. Used in numerous UI calculations.
 |-
-|
-|
-|
-|
-|
+|Number
+|pYears, pDays, pHours, pMins, pSecs
+|Hidden
+|Numbers used to convert the orbital period of the active object from raw seconds to a y,d,h,m,s readout in the Stats.
 |-
-|
-|
-|
-|
-|
+|Number
+|s
+|Visible
+|Number, shown in UI as slider, representing animation speed for UT: 10^(-5 + s)
 |-
-|
-|
-|
-|
-|
+|Number
+|sDay, sYear
+|Hidden
+|Numbers representing the number of seconds in a Kerbin day (6h x 60m x 60s) and a Kerbin year. Used in calculations for orbital period, time to AN, and time to Pe readouts in Stats.
 |-
-|
-|
-|
-|
-|
+|Number
+|t
+|Visible
+|Number, shown in UI as slider, representing the increment value of "UT" and the model's overall temporal animation resolution (smaller values generally yield smoother animation while being more computationally demanding).
 |-
-|
-|
-|
-|
-|
+|Number
+|tAN, tANYears, tANDays, tANHours, tANMins, tANSecs; tPe, tPeYears, tPeDays, tPeHours, tPeMins, tPeSecs
+|Hidden
+|Numbers used to convert the time to AN and time to Pe of the active object from raw seconds (tAN, tPe) to a y,d,h,m,s readout in the Stats.
 |-
-|
-|
-|
-|
-|
+|Number
+|zoomExp
+|Hidden
+|Number used to automatically zoom 3D Graphics view to optimal level to view the active body. [https://github.com/syntaxsocialist/3D-KSP-Model/wiki/4_2:-JavaScript See JavaScript table for further details]
 |-
-|
-|
-|
-|
-|
+|Number
+|zoomFactor
+|Visible
+|Number, shown in UI as slider, used to determine strength of "Zoom In" and "Zoom Out" buttons.
 |-
-|
-|
-|
-|
-|
+|Point
+|cameraCentre
+|Hidden
+|Point representing the active object. [https://github.com/syntaxsocialist/3D-KSP-Model/wiki/4_2:-JavaScript See JavaScript table for further details]
 |-
-|
-|
-|
-|
-|
+|Point
+|origin
+|Hidden
+|Point at (0,0,0)
 |-
-|
-|
-|
-|
-|
+|Ray
+|λ
+|N/A
+|Ray from origin along positive x-axis, indicating reference direction from which all orbits are defined.
 |-
-|
-|
-|
-|
-|
+|Text
+|txtANDN, txtFocus, txtIssue, txtPA, txtPeAp, txtShow, txtSpeed, txtTimeCtrls, txtZoom, txtZoomFactor
+|Visible
+|Labels for various parts of the UI
 |-
-|
-|
-|
-|
-|
+|Text
+|txtBodyName, txtStatHead, txtStats
+|N/A
+|Text boxes constituting the 3D Graphics pane's "Stats" for the active object.
 |-
-|
-|
-|
-|
-|
+|Text
+|txtPACalc
+|Visible
+|Text box containing calculations for the phase angle of the selected bodies
 |-
-|
-|
-|
-|
-|
+|Vector
+|viewVector
+|Hidden
+|Vector pointing in direction to which view should orient when "goToObject" is updated. Does not work properly.
 |-
-|
-|
-|
-|
-|
-|-
-|
-|
-|
-|
-|
-|-
-|
-|
-|
-|
-|
-|-
-|
-|
-|
-|
-|
-|-
-|
-|
-|
-|
-|
-|-
-|
-|
-|
-|
-|
-|-
-|
-|
-|
-|
-|
-|-
-|
-|
-|
-|
-|
-|-
-|
-|
-|
-|
-|
-|-
-|
-|
-|
-|
-|
-|-
-|
-|
-|
-|
-|
-|-
-|
-|
-|
-|
-|
-|-
-|
-|
-|
-|
-|
-|-
-|
-|
-|
-|
-|
-|-
-|
-|
-|
-|
-|
-|-
-|
-|
-|
-|
-|
-|-
-|
-|
-|
-|
-|
-|-
-|
-|
-|
-|
-|
-|-
-|
-|
-|
-|
-|
-|-
-|
-|
-|
-|
-|
-|-
-|
-|
-|
-|
-|
-|-
-|
-|
-|
-|
-|
-|-
-|
-|
-|
-|
-|
-|-
-|
-|
-|
-|
-|
-|-
-|
-|
-|
-|
-|
-|-
-|
-|
-|
-|
-|
-|-
-|
-|
-|
-|
-|
-|-
-|
-|
-|
-|
-|
-|-
-|
-|
-|
-|
-|
-|-
-|
-|
-|
-|
-|
 |}
 
 ==='''JavaScript'''===
