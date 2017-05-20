@@ -14,7 +14,7 @@ The user interface objects exist within the Graphics pane, and are independently
 |chConics, chNameTags, chNodeTags, chRef, chSOI, chStats
 |Visible
 |N/A
-|Checkboxes in the UI labelled "Orbit Paths", "Body Names", "Point & Node Labels", "Ref. Direction (λ)", "SOIs", and "Stats", respectively. [https://github.com/syntaxsocialist/3D-KSP-Model/wiki/4_2:-JavaScript See JavaScript table for further details on chNameTags and chNodeTags].
+|Checkboxes in the UI labelled "Orbit Paths", "Body Names", "Point & Node Labels", "Ref. Direction (λ)", "SOIs", and "Stats", respectively. [https://github.com/syntaxsocialist/3D-KSP-Model/wiki/4_2:-JavaScript See JavaScript table for further details] on how chNameTags and chNodeTags control visibility of their dependents. All others control visibility of their dependents through the "Condition to Show Object" field in the "Advanced" tab of the Object Properties window
 |-
 |Boolean
 |viewUpdate
@@ -47,16 +47,16 @@ The user interface objects exist within the Graphics pane, and are independently
 |Box with label "Set UT (sec.) at"; used to display/change value of in-game time used in model animation/calculation.
 |-
 |List
-|
-|
-|
-|
+|bodyLocations
+|Hidden
+|{B36:R36}
+|List of points representing location of each body.
 |-
-|
-|
-|
-|
-|
+|List
+|ddANDN, ddPeAp
+|Visible
+|{"None", "Inner Planets", "Outer Planets", "Satellites", "All Planets", "All Bodies"}
+|Drop-downs allowing user to select which AN/DN & Pe/Ap points (if any) should be visible.
 |-
 |
 |
