@@ -1,0 +1,24 @@
+==='''How Do I…?'''===
+
+In GeoGebra, there are often many ways to achieve a particular goal. Here are some suggested methods for common tasks in this model:
+===='''Change the amount of time the model simulates'''====
+* Right-click object "UT" in the Graphics or Algebra pane
+* Select "Object Properties"
+* Under the "Slider" tab, in the "Interval" section, change the "Max" value. GeoGebra will technically accept any value up to 8,319,481,577,243,008,000,000 (which is nearly 1 quadrillion years, and probably not desirable)
+* Depending on the UT interval you choose, you may want to adjust some of the other variables to keep the UI's Time Controls working effectively. Play around with
+** UT > Object Properties > Slider > Animation > Speed
+** t > Object Properties > Slider > Interval > Max and Increment
+** s > Object Properties > Slider > Interval > Min, Max, and Increment
+===='''Measure distances between two planets'''====
+* Using a tool
+** Click into the 3D Graphics pane
+** Open the sub-menu for the Angle Tool
+** Select the Distance or Length tool
+** Select the two objects you are interested in
+* Using a command
+** In the Spreadsheet panel, select an empty cell
+** Input “=Length[<Title_Of_Object_1>,<Title_Of_Object_2>]” without the quotation marks.
+===='''Find Max/Min Separations of Planets'''====
+*
+===='''Add a new planet/body'''====
+* This process is a bit more involved, but very much possible. [https://github.com/syntaxsocialist/3D-KSP-Model/wiki/5_1:-Adding-New-Bodies Check out the dedicated instruction page here].
