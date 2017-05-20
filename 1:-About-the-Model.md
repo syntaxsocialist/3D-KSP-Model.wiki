@@ -16,3 +16,9 @@ All bodies start precisely where they would at the beginning of a game (UT=0), a
 Scale is in megameters (1Mm = 1,000km = 1,000,000m).
 
 Some of the data have been [extracted directly from KSP (v1.2)](http://forum.kerbalspaceprogram.com/index.php?/topic/7542-the-official-unoffical-quothelp-a-fellow-plugin-developerquot-thread/&do=findComment&comment=3023474). Everything else is calculated within the model using that raw data. See **[The  Spreadsheet](https://github.com/syntaxsocialist/3D-KSP-Model/wiki/5.1:-The-Spreadsheet)** section of this wiki for more on  those calculations.
+
+Some examples of what you can do with the model:
+* Measure distances between bodies at specific times
+* Determine max/min separations of bodies
+* Find the phase angle between any two bodies
+* And _**much**_ more!
