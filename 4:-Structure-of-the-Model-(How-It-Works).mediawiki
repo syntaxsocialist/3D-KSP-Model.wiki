@@ -408,4 +408,4 @@ The user interface objects exist within the Graphics pane, and are independently
 |}
 
 ==='''JavaScript'''===
-There are a few lines of JavaScript integrated into specific objects in the model. The scripts can be viewed/edited in the "Object Properties" window. Here are the broad strokes:
+There are a few lines of JavaScript integrated into specific objects in the model. The scripts can be viewed/edited in the "Object Properties" window. The broad strokes are outlined on [https://github.com/syntaxsocialist/3D-KSP-Model/wiki/4_2:-JavaScript the '''JavaScript''' page of this wiki].
