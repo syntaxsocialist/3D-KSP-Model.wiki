@@ -1,3 +1,5 @@
+There are a few lines of JavaScript integrated into specific objects in the model. The scripts can be viewed/edited in the "Object Properties" window. The broad strokes are outlined below.
+
 {|
 !Object Type
 !Object Title
