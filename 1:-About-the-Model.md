@@ -11,11 +11,11 @@ All stock planets and moons are represented accurately on their orbits. This inc
 * body size (including atmosphere)
 * sphere of influence
 
-All bodies start precisely where they would at the beginning of a game (UT=0), and run forward from there to 500 in-game years ([and beyond if you need](https://github.com/syntaxsocialist/3D-KSP-Model/wiki/4:-Things-You-Can-Do-With-This-Model))
+All bodies start precisely where they would at the beginning of a game (UT=0), and run forward from there to 500 in-game years ([and beyond if you need](https://github.com/syntaxsocialist/3D-KSP-Model/wiki/5:-Things-You-Can-Do-With-This-Model))
 
 Scale is in megameters (1Mm = 1,000km = 1,000,000m).
 
-Some of the data have been [extracted directly from KSP (v1.2)](http://forum.kerbalspaceprogram.com/index.php?/topic/7542-the-official-unoffical-quothelp-a-fellow-plugin-developerquot-thread/&do=findComment&comment=3023474). Everything else is calculated within the model using that raw data. See **[The  Spreadsheet](https://github.com/syntaxsocialist/3D-KSP-Model/wiki/5.1:-The-Spreadsheet)** section of this wiki for more on  those calculations.
+Some of the data have been [extracted directly from KSP (v1.2)](http://forum.kerbalspaceprogram.com/index.php?/topic/7542-the-official-unoffical-quothelp-a-fellow-plugin-developerquot-thread/&do=findComment&comment=3023474). Everything else is calculated within the model using that raw data. See **[The  Spreadsheet](https://github.com/syntaxsocialist/3D-KSP-Model/wiki/4_1:-The-Spreadsheet)** section of this wiki for more on  those calculations.
 
 Some examples of what you can do with the model:
 * Measure distances between bodies at specific times
