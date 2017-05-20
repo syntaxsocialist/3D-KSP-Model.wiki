@@ -7,15 +7,15 @@
 |-
 |1
 |<nowiki><Body Name></nowiki>
-| -
-| -
-| -
+|
+|
+|
 |-
 |2
 |'''ORBITAL/PHYSICAL PARAMETERS'''
-|-
-|-
-|-
+|
+|
+|
 |-
 |3
 |SMA (Mm)
@@ -109,9 +109,9 @@
 |-
 |18
 |'''CONICS'''
-|-
-|-
-|-
+|
+|
+|
 |-
 |19
 |Normal Vector (Parent Bodies)
@@ -127,14 +127,14 @@
 |<nowiki>=Line[<parentCentre>, Vector[(1; <row10> - π/2; π/2 - <row9>)]]</nowiki>
 * where [https://wiki.geogebra.org/en/Vector_Command '''Vector[ <nowiki><Start Point></nowiki> ]'''] returns the position vector of the given point
 * and [https://wiki.geogebra.org/en/Line_Command '''Line[ <nowiki><Point>, <Direction Vector></nowiki> ]'''] creates a line through the given point with direction vector.
-|For planets, <nowiki><parentCentre></nowiki> is ''''origin''''. For moons, <nowiki><parentCentre> is <row 36> of parent column.</nowiki>
+|For planets, <nowiki><parentCentre> is '</nowiki>'''origin'''<nowiki>'. For moons, <parentCentre> is <row 36> of parent column.</nowiki>
 |-
 |21
 |2nd Focus
 |2nd focus of body's orbit
 |<nowiki>=Rotate[Rotate[(<row7>; 0; 0), <row10>, <normalDir>], <row11> + π, <row20>]</nowiki>
-* where [https://wiki.geogebra.org/en/Rotate_Command '''Rotate[ <nowiki><Point>, <Angle>, <Axis of Rotation><nowiki> ]'''] rotates the point by the angle around the axis of rotation.
-|For planets, <nowiki><normalDir></nowiki> is ''''xAxis''''. For moons, <nowiki><normalDir> is <row19> of parent column.</nowiki>
+* where [https://wiki.geogebra.org/en/Rotate_Command '''Rotate[ <nowiki><Point>, <Angle>, <Axis of Rotation></nowiki> ]'''] rotates the point by the angle around the axis of rotation.
+|For planets, <nowiki><normalDir></nowiki> is '''<nowiki>'xAxis'</nowiki>'''. For moons, <nowiki><normalDir> is <row19> of parent column.</nowiki>
 |-
 |22
 |Reference Point (radius = SMA)
@@ -142,17 +142,17 @@
 |<nowiki>=Rotate[Rotate[(<row3>; 0; 0), <row10>, <normalDir>], <row11> - acos(-<row8>), <row20>]</nowiki>
 * where [https://wiki.geogebra.org/en/Predefined_Functions_and_Operators '''acos()'''] returns the arccosine (cos<sup>-1</sup>)
 * and [https://wiki.geogebra.org/en/Rotate_Command '''Rotate[ <nowiki><Point>, <Angle>, <Axis of Rotation></nowiki> ]'''] rotates the point by the angle around the axis of rotation.
-|For planets, <nowiki><normalDir></nowiki> is ''''xAxis''''. For moons, <nowiki><normalDir> is <row19> of parent column. There are two points on any elliptical orbit where radius=SMA.</nowiki> [https://en.wikipedia.org/wiki/True_anomaly More about this calculation here.] Note that _r_ = _a_ = _a_ [(1 - _e<sup>2</sup>_) / (1 + _e_ cos _v_)] = cos<sup>-1</sup>(-_e_)
+|For planets, <nowiki><normalDir> is '</nowiki>'''xAxis'''<nowiki>'. For moons, <normalDir> is <row19> of parent column. There are two points on any elliptical orbit where radius=SMA.</nowiki> [https://en.wikipedia.org/wiki/True_anomaly More about this calculation here.] Note that ''r'' = ''a'' = ''a'' <nowiki>[</nowiki>(1 - ''e''<sup>2</sup>) / (1 + ''e'' cos ''v'')<nowiki>]</nowiki> = cos<sup>-1</sup>(-''e'')
 |-
 |23
 |Conic
 |The ellipse representing the body's orbit
 |<nowiki>=Ellipse[<parentCentre>, <row21>, <row22>]</nowiki>
-* where ['''Ellipse[ <nowiki><Focus1>, <Focus2>, <Point></nowiki> ]'''] creates an ellipse with the two foci, and passing through the point.
-OR
-<nowiki>=Circle[<parentCentre>, M22, M20]</nowiki>
+* where [https://wiki.geogebra.org/en/Ellipse_Command '''Ellipse[ <nowiki><Focus1>, <Focus2>, <Point></nowiki> ]'''] creates an ellipse with the two foci, and passing through the point.
+'''OR'''<br/><br/>
+<nowiki>=Circle[<parentCentre>, <row22>, <row20>]</nowiki>
 * where [https://wiki.geogebra.org/en/Circle_Command '''Circle[ <nowiki><Point>, <Point>, <Direction></nowiki> ]'''] creates a circle with centre at first <nowiki><Point>, through second <Point>, and axis parallel to <Direction>.</nowiki>
-|For planets, <nowiki><parentCentre></nowiki> is ''''origin''''. For moons, <nowiki><parentCentre> is <row 36> of parent column.</nowiki>
+|For planets, <nowiki><parentCentre> is '</nowiki>'''origin'''<nowiki>'. For moons, <parentCentre> is <row 36> of parent column.</nowiki>
 |-
 |24
 |Reference Plane (Parent Bodies)
@@ -164,9 +164,112 @@ OR
 |-
 |25
 |'''POINTS & NODES'''
+|
+|
+|
 |-
+|26
+|Pe
+|Periapsis
+|<nowiki>=Point[<row23>, 0]</nowiki>
+* where [https://wiki.geogebra.org/en/Point_Command '''Point[ <nowiki><Object>, <Parameter></nowiki> ]'''] returns a point on the object with given [https://wiki.geogebra.org/en/PathParameter_Command path parameter].
+|Path parameter is between 0 and 1. GeoGebra draws ellipses from their Pe, so '''Pe has parameter 0 or 1'''.
 |-
+|27
+|Ap
+|Apoapsis
+|<nowiki>=Point[<row23>, 0.5]</nowiki>
+* where [https://wiki.geogebra.org/en/Point_Command '''Point[ <nowiki><Object>, <Parameter></nowiki> ]'''] returns a point on the object with given [https://wiki.geogebra.org/en/PathParameter_Command path parameter].
+|Path parameter is between 0 and 1. GeoGebra draws ellipses from their Pe, so '''Ap has parameter 0.5'''.
 |-
+|28
+|AN
+|Ascending Node
+|<nowiki>=If[<row9> ≠ 0, Element[{Intersect[<refPlane>, <row23>]}, 1], Point[<row23>, <row10> / (2π)]]</nowiki>
+* [https://wiki.geogebra.org/en/Intersect_Command '''Intersect[ <nowiki><Object>, <Object></nowiki> ]'''] returns a list of the intersection points of two objects
+* [https://wiki.geogebra.org/en/Element_Command '''Element[ <nowiki><List>, <Position of Element n></nowiki> ]'''] yields the n<sup>th</sup> element of the list (1-based index)
+* [https://wiki.geogebra.org/en/Point_Command '''Point[ <nowiki><Object>, <Parameter></nowiki> ]'''] returns a point on the object with given [https://wiki.geogebra.org/en/PathParameter_Command path parameter]
+* and [https://wiki.geogebra.org/en/If_Command '''If[ <nowiki><Condition>, <Then>, <Else></nowiki> ]'''] returns <nowiki><Then> if condition evaluates to true, and <Else> if it evaluates to false.</nowiki>
+|For planets, <nowiki><refPlane> is '</nowiki>'''xOyPlane'''<nowiki>' (z=0). For moons, <refPlane> is <row24> of parent column.</nowiki>
 |-
-
+|29
+|T.Anom of AN (for E.Anom)
+|True anomaly of Ascending Node (measured with respect to Pe)
+|<nowiki>=If[<row11> ≠ 0, Angle[<row26>, <parentCentre>, <row28>], 0]</nowiki>
+* where [https://wiki.geogebra.org/en/Angle_Command '''Angle[ <nowiki><Point>, <Apex>, <Point></nowiki> ]'''] returns the angle defined by the given points
+* and [https://wiki.geogebra.org/en/If_Command '''If[ <nowiki><Condition>, <Then>, <Else></nowiki> ]'''] returns <nowiki><Then> if condition evaluates to true, and <Else> if it evaluates to false.</nowiki>
+|Used to calculate eccentric anomaly of AN. [https://en.wikipedia.org/wiki/True_anomaly More about true anomaly calculation here]. For planets, <nowiki><parentCentre> is '</nowiki>'''origin'''<nowiki>'. For moons, <parentCentre> is <row 36> of parent column.</nowiki>
+|-
+|30
+|E.Anom of AN (for M.Anom)
+|Eccentric anomaly of Ascending Node (measured with respect to Pe)
+|<nowiki>=If[<row29> > π, 2π - acos((<row8> + cos(<row29>)) / (1 + <row8> cos(<row29>))), acos((<row8> + cos(<row29>)) / (1 + <row8> cos(<row29>)))]</nowiki>
+* where [https://wiki.geogebra.org/en/Predefined_Functions_and_Operators '''acos()'''] returns the arccosine (cos<sup>-1</sup>)
+* and [https://wiki.geogebra.org/en/If_Command '''If[ <nowiki><Condition>, <Then>, <Else></nowiki> ]'''] returns <nowiki><Then> if condition evaluates to true, and <Else> if it evaluates to false.</nowiki>
+|Used to calculate mean anomaly of AN. [https://en.wikipedia.org/wiki/Eccentric_anomaly More about eccentric anomaly calculation here].
+|-
+|31
+|M.Anom of AN (for time to AN)
+|Mean anomaly of Ascending Node (measured with respect to Pe)
+|<nowiki>=<row30> - <row8> sin(<row30>)</nowiki>
+|Used to calculate time to AN. [https://en.wikipedia.org/wiki/Mean_anomaly More on mean anomaly calculation here].
+|-
+|32
+|DN
+|Descending Node
+|<nowiki>=If[<row9> ≠ 0, Element[{Intersect[<refPlane>, <row23>]}, 2], Point[<row23>, (<row10> + π) / (2π)]]</nowiki>
+* [https://wiki.geogebra.org/en/Intersect_Command '''Intersect[ <nowiki><Object>, <Object></nowiki> ]'''] returns a list of the intersection points of two objects
+* [https://wiki.geogebra.org/en/Element_Command '''Element[ <nowiki><List>, <Position of Element n></nowiki> ]'''] yields the n<sup>th</sup> element of the list (1-index)
+* [https://wiki.geogebra.org/en/Point_Command '''Point[ <nowiki><Object>, <Parameter></nowiki> ]'''] returns a point on the object with given [https://wiki.geogebra.org/en/PathParameter_Command path parameter]
+* and [https://wiki.geogebra.org/en/If_Command '''If[ <nowiki><Condition>, <Then>, <Else></nowiki> ]'''] returns <nowiki><Then> if condition evaluates to true, and <Else> if it evaluates to false.</nowiki>
+|For planets, <nowiki><refPlane> is '</nowiki>'''xOyPlane'''<nowiki>' (z=0). For moons, <refPlane> is <row24> of parent column.</nowiki>
+|-
+|33
+|'''CELESTIAL BODIES & LOCATIONS'''
+|
+|
+|
+|-
+|34
+|M.Anom at UT
+|Mean anomaly at given time
+|<nowiki>=Mod[<row14> + <row13> UT, 2π]</nowiki>
+* where '''UT''' is a Number object in the model representing the elapsed time in the game, in seconds (see Algebra Pane)
+* and [https://wiki.geogebra.org/en/Mod_Command '''Mod[ <nowiki><Dividend Number>, <Divisor Number></nowiki> ]'''] yields the remainder when Dividend Number is divided by Divisor Number.
+|Used to calculate eccentric anomaly of body at given time.
+|-
+|35
+|E.Anom at UT
+|Eccentric anomaly at given time
+|<nowiki>=Iteration[M - (M - <row8> sin(M) - <row34>) / (1 - <row8> cos(M)), M, {<row34>}, 20]</nowiki>
+* where [https://wiki.geogebra.org/en/Iteration_Command '''Iteration[ <nowiki><Expression>, <Variable Name>, ..., <Start Values>, <Number of Iterations></nowiki> ]'''] iterates the expression <nowiki><number of iterations> times using the given Start Value for each Variable.</nowiki>
+|Used to calculate body position at given time. [https://en.wikipedia.org/wiki/Eccentric_anomaly#From_the_mean_anomaly More on this calculation here], as well as [http://www.orbiter-forum.com/showthread.php?t=26682 here]. Choice of 20 iterations is largely arbitrary. <nowiki><Start Values> is given as a </nowiki>'''{''' list '''}''' even if there is only one Value.
+|-
+|36
+|Position at UT
+|Body position at given time
+|<nowiki>=Point[<row23>, <row35> / (2π)]</nowiki>
+* where [https://wiki.geogebra.org/en/Point_Command '''Point[ <nowiki><Object>, <Parameter></nowiki> ]'''] returns a point on the object with given [https://wiki.geogebra.org/en/PathParameter_Command path parameter].
+|Eccentric anomaly, not true anomaly, is used to define body's position on orbit, as GeoGebra draws ellipses with respect to the centre, and not the foci.
+|-
+|37
+|Body Sphere
+|Sphere with body's equatorial radius
+|<nowiki>=Sphere[<row36>, <row15>]</nowiki>
+* where [https://wiki.geogebra.org/en/Sphere_Command '''Sphere[ <nowiki><Point>, <Radius></nowiki> ]'''] creates a sphere with centre at point and given radius.
+|
+|-
+|38
+|Atmo Sphere
+|Sphere with body's equatorial radius plus atmosphere height
+|<nowiki>=Sphere[<row36>, <row15> + <row16>]</nowiki>
+* where [https://wiki.geogebra.org/en/Sphere_Command '''Sphere[ <nowiki><Point>, <Radius></nowiki> ]'''] creates a sphere with centre at point and given radius.
+|
+|-
+|39
+|SOI Bubble
+|Sphere with radius of body's sphere of influence
+|<nowiki>=Sphere[<row36>, <row17>]</nowiki>
+* where [https://wiki.geogebra.org/en/Sphere_Command '''Sphere[ <nowiki><Point>, <Radius></nowiki> ]'''] creates a sphere with centre at point and given radius.
+|
 |}
