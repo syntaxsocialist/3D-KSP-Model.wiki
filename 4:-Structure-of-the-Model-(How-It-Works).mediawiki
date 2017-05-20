@@ -1,7 +1,5 @@
 The celestial bodies and their orbits are created in the spreadsheet. Here’s a rundown of how everything works:
 
-**notes on the math: radians, polar form**
-
 The user interface objects are independently defined, and their definitions/details can be viewed from the Algebra pane.
 There are a few lines of JavaScript integrated into specific objects in the model. Here are the broad strokes: 
 
