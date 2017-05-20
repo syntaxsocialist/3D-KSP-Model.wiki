@@ -1,11 +1,12 @@
 ==='''The Spreadsheet'''===
 The celestial bodies and their orbits are created in the spreadsheet. See this page for information on [https://github.com/syntaxsocialist/3D-KSP-Model/wiki/3:-Using-GeoGebra how the GeoGebra spreadsheet pane works]. See this page for information on [https://github.com/syntaxsocialist/3D-KSP-Model/wiki/4_1:-The-Spreadsheet the spreadsheet in this model specifically].
 
-==='''The User Interface'''===
+==='''The User Interface (and associated objects)'''===
 The user interface objects exist within the Graphics pane, and are independently defined (ie, not defined in the spreadsheet). Like all other objects, their definitions/details can be viewed in the Algebra pane as well. The table below outlines what these objects are and how they work together.
 {|
 !Object Type
 !Object Title
+!Visible/Hidden
 !Definition
 !Notes
 |-
@@ -13,12 +14,13 @@ The user interface objects exist within the Graphics pane, and are independently
 |
 |
 |
-|-
-|
-|
-|
 |
 |-
+|
+|
+|
+|
+|
 |}
 
 ==='''JavaScript'''===
