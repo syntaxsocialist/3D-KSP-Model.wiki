@@ -20,7 +20,7 @@ Adding a new body to the model is essential if the tool is to not be limited to 
 :** Is the new body's orbit perfectly circular? '''Do not''' add cell references for the new body's Pe/Ap
 :** Is the new body's argument of Pe zero? '''Do not''' add cell references for the new body's Pe/Ap
 :** Is the new body's orbital inclination zero? '''Do not''' add cell references for the new body's AN/DN
-:*** If new body's orbit is ''not'' perfectly circular, argument of Pe is zero, and orbital inclination is ''not'' zero, change captions on AN/DN points (row 28, 30) to "AN/Pe" and "DN/Ap", respectively.
+:*** If new body's orbit is ''not'' perfectly circular, argument of Pe is zero, and orbital inclination is ''not'' zero, change captions on AN/DN points (row 28, 32) to "AN/Pe" and "DN/Ap", respectively.
 :* Next, in Object Properties > Advanced, change the "Condition to Show Element" property of
 :** Conic (row 23) to: chConics
 :** SOI bubble (row 39) to: chSOI
