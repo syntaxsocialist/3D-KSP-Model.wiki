@@ -24,7 +24,7 @@ Adding a new body to the model is essential if the tool is to not be limited to 
 :* Next, in Object Properties > Advanced, change the "Condition to Show Element" property of
 :** Conic (row 23) to: chConics
 :** SOI bubble (row 39) to: chSOI
-:** For a new planet (adapt text in '<'angle brackets'>' as appropriate):
+:** For a new planet (adapt text in &lt;angle brackets&gt; as appropriate):
 :*** Pe/Ap (row 26, 27) to: SelectedElement[ddPeAp] == "<Inner/Outer> Planets" || SelectedElement[ddPeAp] == "All Planets" || SelectedElement[ddPeAp] == "All Bodies"
 :**** Not necessary if new body's orbit is perfectly circular or argument of Pe is zero
 :*** AN/DN (row 28, 32) to: SelectedElement[ddANDN] == "<Inner/Outer> Planets" || SelectedElement[ddANDN] == "All Planets" || SelectedElement[ddANDN] || "All Bodies"
